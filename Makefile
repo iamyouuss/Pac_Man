@@ -23,6 +23,9 @@ clean:
 	find . -path ./$(VENV) -prune -o -type d -name __pycache__ -exec rm -rf {} +
 	rm -rf .mypy_cache .pytest_cache build dist
 
+fclean: clean
+	rm -rf $(VENV)
+
 lint:
 	$(PYTHON) -m flake8 .
 	$(PYTHON) -m mypy . $(MYPY_FLAGS)
@@ -32,4 +35,4 @@ lint-strict:
 	$(PYTHON) -m mypy . --strict
 
 
-.PHONY: all install run debug clean lint lint-strict package
+.PHONY: all install run debug clean fclean lint lint-strict
