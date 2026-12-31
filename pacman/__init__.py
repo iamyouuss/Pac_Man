@@ -1,1 +1,5 @@
-__all__ = []
+from .errors import PacmanError
+
+__all__ = [
+    "PacmanError"
+]

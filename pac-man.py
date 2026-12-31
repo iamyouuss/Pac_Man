@@ -1,9 +1,11 @@
-from mazegenerator import MazeGenerator
+from pacman.maze.adapter import MazeAdapter
 
 
 def main() -> None:
-    mazegen = MazeGenerator(seed=42)
-    print(mazegen.maze)
+    with open("config.json") as f:
+        _ = f.read()
+    maze_adapter = MazeAdapter()
+    maze_adapter.generate()
 
 
 if __name__ == "__main__":
