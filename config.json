@@ -1,5 +1,14 @@
+# Pac-Man configuration file.
+# Lines starting with '#' are comments and are ignored.
+# Invalid values are replaced by safe defaults (with a warning),
+# unknown keys are ignored.
 {
+    # File where the top 10 highscores are saved.
     "highscore_filename": "highscores.json",
+
+    # One entry per level, played in this order (at least 10 levels).
+    # Sizes are in maze cells, not in tiles.
+    # A level without "width" or "height" uses the default size below.
     "levels_config": [
         {"width": 15, "height": 11},
         {"width": 17, "height": 11},
@@ -12,13 +21,27 @@
         {"width": 29, "height": 19},
         {"width": 31, "height": 21}
     ],
+
+    # Default level size, in cells, for levels that do not set their own.
     "default_width": 15,
     "default_height": 10,
+
+    # Number of lives at the start of a game (kept between levels).
     "lives": 3,
+
+    # TODO: describe once its meaning is decided (exact number of pacgums
+    # per level, maximum, or ignored).
     "pacgum": 42,
+
+    # Points earned when eating a pacgum, a super-pacgum, or an edible ghost.
     "points_per_pacgum": 10,
     "points_per_super_pacgum": 50,
     "points_per_ghost": 200,
+
+    # Seed of the first level's maze: the same seed always gives the same
+    # maze. The following levels are random. 0 means random for level 1 too.
     "seed": 42,
+
+    # Time limit of each level, in seconds.
     "level_max_time": 90
 }

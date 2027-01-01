@@ -1,5 +1,8 @@
-from .errors import PacmanError
+from .errors import PacmanError, ConfigError
+from .config import load_raw_config
 
 __all__ = [
-    "PacmanError"
+    "PacmanError",
+    "ConfigError",
+    "load_raw_config"
 ]

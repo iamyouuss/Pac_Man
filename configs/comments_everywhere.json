@@ -1,0 +1,10 @@
+# Comment before the object
+{
+# Comment at the start of a line inside the object
+    # Indented comment
+    "lives": 3,
+	# Comment indented with a tab
+    "seed": 42
+    # Comment before the closing brace
+}
+# Comment after the object
