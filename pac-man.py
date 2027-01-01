@@ -2,7 +2,7 @@ import logging
 import os
 import sys
 
-from pacman import load_raw_config
+from pacman import load_raw_config, GameConfig
 from pacman import PacmanError, ConfigError
 
 logger = logging.getLogger(__name__)
@@ -19,7 +19,8 @@ def main() -> None:
             raise ConfigError(
                 f"Number of arguments needed: 1\nFound: {argc - 1}\n"
                 f"Usage: 'python3 pac-man.py <config.json>'")
-        load_raw_config(sys.argv[1])
+        data = load_raw_config(sys.argv[1])
+        _ = GameConfig.from_dict(data)
     except PacmanError as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)

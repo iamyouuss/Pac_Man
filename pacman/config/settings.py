@@ -1,6 +1,6 @@
 """Validate the raw config and build the GameConfig used by the game."""
-import logging
 from dataclasses import dataclass
+import logging
 import pathlib
 from typing import Any
 
@@ -73,7 +73,33 @@ class GameConfig:
         Returns:
             GameConfig: the validated config
         """
-        ...
+        highscore_filename = _read_file_name(
+            data, "highscore_filename", DEFAULT_HIGHSCORE_FILENAME)
+        levels = _read_levels(data)
+        lives = _read_int(
+            data, "lives", DEFAULT_LIVES, MIN_LIVES, MAX_LIVES)
+        pacgum = _read_int(
+            data, "pacgum", DEFAULT_PACGUM, MIN_PACGUM, MAX_PACGUM)
+        points_per_pacgum = _read_int(
+            data, "points_per_pacgum", DEFAULT_POINTS_PER_PACGUM,
+            MIN_POINTS, MAX_POINTS)
+        points_per_super_pacgum = _read_int(
+            data, "points_per_super_pacgum", DEFAULT_POINTS_PER_SUPER_PACGUM,
+            MIN_POINTS, MAX_POINTS)
+        points_per_ghost = _read_int(
+            data, "points_per_ghost", DEFAULT_POINTS_PER_GHOST,
+            MIN_POINTS, MAX_POINTS)
+        seed = _read_int(
+            data, "seed", DEFAULT_SEED, MIN_SEED, MAX_SEED)
+        level_max_time = _read_int(
+            data, "level_max_time", DEFAULT_LEVEL_MAX_TIME,
+            MIN_LEVEL_MAX_TIME, MAX_LEVEL_MAX_TIME)
+        return cls(highscore_filename=highscore_filename,
+                   levels=levels, lives=lives, pacgum=pacgum,
+                   points_per_pacgum=points_per_pacgum,
+                   points_per_super_pacgum=points_per_super_pacgum,
+                   points_per_ghost=points_per_ghost, seed=seed,
+                   level_max_time=level_max_time)
 
 
 def _read_file_name(data: dict[str, Any], key: str, default: str) -> str:
@@ -175,9 +201,9 @@ def _read_levels(data: dict[str, Any]) -> tuple[LevelConfig, ...]:
         tuple[LevelConfig, ...]: at least MIN_LVL_COUNT levels
     """
     dwidth = _read_int(data, "default_width", DEFAULT_LEVEL_WIDTH,
-                       MIN_LEVEL_SIZE, MAX_LEVEL_SIZE)
+                       MIN_LEVEL_SIZE, MAX_LEVEL_SIZE, warn_if_missing=False)
     dheight = _read_int(data, "default_height", DEFAULT_LEVEL_HEIGHT,
-                        MIN_LEVEL_SIZE, MAX_LEVEL_SIZE)
+                        MIN_LEVEL_SIZE, MAX_LEVEL_SIZE, warn_if_missing=False)
     key = "levels_config"
     value = data.get(key)
     if key not in data:
