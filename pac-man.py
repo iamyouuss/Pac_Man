@@ -18,7 +18,7 @@ def main() -> None:
         if argc != 2:
             raise ConfigError(
                 f"Number of arguments needed: 1\nFound: {argc - 1}\n"
-                f"Usage: python3 pac-man.py <config.json>")
+                f"Usage: 'python3 pac-man.py <config.json>'")
         load_raw_config(sys.argv[1])
     except PacmanError as e:
         print(f"Error: {e}", file=sys.stderr)
